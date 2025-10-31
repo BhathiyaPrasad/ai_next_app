@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
+
 type Quote = { text: string; author: string };
 
 export default function Home() {
@@ -15,7 +17,7 @@ export default function Home() {
 		setCopied(false);
 		try {
 			const qs = topic.trim() ? `?topic=${encodeURIComponent(topic.trim())}` : "";
-			const res = await fetch(`/api/quotes${qs}`, { cache: "no-store" });
+			const res = await fetch(`${API_BASE}/api/quotes${qs}`, { cache: "no-store" });
 			if (!res.ok) throw new Error("Failed to load quote");
 			const data = (await res.json()) as Quote;
 			setQuote(data);
