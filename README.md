@@ -29,7 +29,34 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to use the simple chat UI. Type a message and the response will stream in real-time from OpenAI.
+Open [http://localhost:3000](http://localhost:3000) with your browser.
+
+## Python Backend (FastAPI)
+
+1) Install and run:
+
+```bash
+cd backend
+python -m venv .venv
+# Windows PowerShell
+. .venv/ScriptS/Activate.ps1
+# Or bash
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# set your key in this shell
+export OPENAI_API_KEY="sk-your-key"
+
+uvicorn backend.main:app --reload --port 8000
+```
+
+2) Frontend env (optional—defaults to http://localhost:8000):
+
+```bash
+export NEXT_PUBLIC_API_BASE_URL="http://localhost:8000"
+```
+
+The frontend fetches quotes from `${NEXT_PUBLIC_API_BASE_URL}/api/quotes`.
 
 ## What’s Included
 
