@@ -16,7 +16,6 @@ Alternatively, create a `.env.local` file in the project root with:
 ```bash
 OPENAI_API_KEY=sk-your-key
 ```
-
 Then run the development server:
 
 ```bash
