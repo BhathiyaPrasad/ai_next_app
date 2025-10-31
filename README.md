@@ -2,7 +2,22 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+First, set your environment variable for OpenAI:
+
+```bash
+# PowerShell (current session)
+$env:OPENAI_API_KEY="sk-your-key"
+# bash/zsh (current session)
+export OPENAI_API_KEY="sk-your-key"
+```
+
+Alternatively, create a `.env.local` file in the project root with:
+
+```bash
+OPENAI_API_KEY=sk-your-key
+```
+
+Then run the development server:
 
 ```bash
 npm run dev
@@ -14,11 +29,13 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser to use the simple chat UI. Type a message and the response will stream in real-time from OpenAI.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## What’s Included
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- API route at `src/app/api/chat/route.ts` that streams responses from OpenAI
+- Minimal chat UI in `src/app/page.tsx` with streaming display
+- Tailwind CSS, TypeScript, App Router, `@/*` import alias
 
 ## Learn More
 
